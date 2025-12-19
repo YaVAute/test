@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthyFood - Доставка ПП питания</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-register {
+            background: white;
+            color: #4CAF50;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Главный баннер */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://via.placeholder.com/1920x600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Подписки */
+        .subscriptions {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .subscriptions h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .subscription-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .subscription-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .subscription-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .subscription-card h3 {
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin: 1rem 0;
+        }
+
+        .features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn-subscribe {
+            background: #4CAF50;
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-submit {
+            background: #4CAF50;
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        /* Футер */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="header-content">
+            <div class="logo">HealthyFood</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#subscriptions">Подписки</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-login" onclick="openModal('loginModal')">Вход</button>
+                <button class="btn btn-register" onclick="openModal('registerModal')">Регистрация</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero" id="home">
+        <h1>Здоровое питание с доставкой</h1>
+        <p>Правильное питание каждый день. Выберите подписку и начните путь к здоровому образу жизни!</p>
+        <button class="btn btn-subscribe" onclick="scrollToSubscriptions()">Выбрать подписку</button>
+    </section>
+
+    <!-- Подписки -->
+    <section class="subscriptions" id="subscriptions">
+        <h2>Наши подписки</h2>
+        <div class="subscription-cards">
+            <div class="subscription-card">
+                <h3>Базовый</h3>
+                <div class="price">1500₽/неделя</div>
+                <ul class="features">
+                    <li>✓ 3 приема пищи в день</li>
+                    <li>✓ Баланс БЖУ</li>
+                    <li>✓ Бесплатная доставка</li>
+                    <li>✓ Меню на выбор</li>
+                </ul>
+                <button class="btn btn-subscribe" onclick="openModal('registerModal')">Оформить</button>
+            </div>
+            <div class="subscription-card">
+                <h3>Премиум</h3>
+                <div class="price">2500₽/неделя</div>
+                <ul class="features">
+                    <li>✓ 5 приемов пищи в день</li>
+                    <li>✓ Индивидуальный расчет КБЖУ</li>
+                    <li>✓ Консультация нутрициолога</li>
+                    <li>✓ Премиум меню</li>
+                </ul>
+                <button class="btn btn-subscribe" onclick="openModal('registerModal')">Оформить</button>
+            </div>
+            <div class="subscription-card">
+                <h3>Спорт</h3>
+                <div class="price">3000₽/неделя</div>
+                <ul class="features">
+                    <li>✓ 6 приемов пищи в день</li>
+                    <li>✓ Повышенное содержание белка</li>
+                    <li>✓ Спортивное меню</li>
+                    <li>✓ Персональный коучинг</li>
+                </ul>
+                <button class="btn btn-subscribe" onclick="openModal('registerModal')">Оформить</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно входа -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="form-submit">Войти</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Нет аккаунта? <a href="#" onclick="switchToRegister()">Зарегистрируйтесь</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Модальное окно регистрации -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Имя:</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" required>
+                </div>
+                <div class="form-group">
+                    <label>Подтвердите пароль:</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="form-submit">Зарегистрироваться</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Есть аккаунт? <a href="#" onclick="switchToLogin()">Войдите</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>© 2024 HealthyFood. Доставка правильного питания</p>
+        <p>Телефон: +7 (999) 123-45-67 | Email: info@healthyfood.ru</p>
+    </footer>
+
+    <script>
+        // Функции для модальных окон
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function switchToRegister() {
+            closeModal('loginModal');
+            openModal('registerModal');
+        }
+
+        function switchToLogin() {
+            closeModal('registerModal');
+            openModal('loginModal');
+        }
+
+        function scrollToSubscriptions() {
+            document.getElementById('subscriptions').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Обработка форм
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Вход выполнен! (здесь будет реальная авторизация)');
+            closeModal('loginModal');
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Регистрация успешна! (здесь будет реальная регистрация)');
+            closeModal('registerModal');
+        });
+    </script>
+</body>
+</html>
+
+

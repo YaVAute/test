@@ -1,0 +1,23 @@
+
+class Conn():
+    def __init__(self):
+        self.con = 0
+        self.cur = 0
+        self.conn()
+    
+    def conn(self):
+        try:
+            self.con = connect(
+                host="localhost",
+                user="root",
+                password='1234',
+                db="Ceremony",
+            )
+            print('БД успешно подключена')
+            self.cur = self.con.cursor()
+            return self.con, self.cur
+        except Error as e:
+            print("Подключение к БД отсутствует")
+            print(e)
+
+s = Conn()
